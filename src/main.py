@@ -60,8 +60,7 @@ if __name__ == "__main__":
 ┌─────────────────────────────────────────────────────────────┐
 │  RETRIEVAL LOOP (for each sub-question):                     │
 │  ┌────────────────────────────────────────────────┐         │
-│  │ HYBRID RETRIEVER                                │         │
-│  │  ├─ Vector Search (ChromaDB + embeddings)      │         │
+│  │ RETRIEVER                                      │         │
 │  │  ├─ Web Search (DuckDuckGo)                    │         │
 │  │  └─ Deduplication & Ranking                    │         │
 │  └────────────────────────────────────────────────┘         │

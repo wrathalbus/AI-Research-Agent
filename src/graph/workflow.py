@@ -4,12 +4,12 @@ from .state import ResearchState
 from src.agents.planner import ResearchPlanner
 from src.agents.synthesizer import InformationSynthesizer
 from src.agents.critic import FactCritic
-from src.retriever.hybrid import HybridRetriever
+from src.retriever.web_search import WebSearcher
 
 class ResearchGraph:
     def __init__(self):
         self.planner = ResearchPlanner()
-        self.retriever = HybridRetriever()
+        self.retriever = WebSearcher()
         self.synthesizer = InformationSynthesizer()
         self.critic = FactCritic()
         self.graph = self._build_graph()
@@ -52,7 +52,7 @@ class ResearchGraph:
         step = state["current_step"]
         question = state["sub_questions"][step]["question"]
         print(f"🔍 Retrieving: {question}")
-        sources = self.retriever.retrieve(question, use_web=True)
+        sources = self.retriever.search(question, max_results=5)
         return {
             "all_sources": sources,
             "current_step": step + 1
